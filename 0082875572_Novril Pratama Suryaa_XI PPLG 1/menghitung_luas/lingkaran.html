@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gambar Dinamis Lingkaran</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; color: #2c3e50; }
+    form {
+      margin-bottom: 15px; padding: 15px; border: 1px solid #ccc;
+      border-radius: 8px; max-width: 300px; background: #f9f9f9;
+    }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input[type="number"], input[type="button"] {
+      width: 100%; padding: 8px; margin-bottom: 10px;
+      border-radius: 5px; border: 1px solid #aaa;
+    }
+    input[type="button"] {
+      background: #3498db; color: white; font-weight: bold; cursor: pointer;
+    }
+    input[type="button"]:hover { background: #2980b9; }
+    #output { margin-top: 15px; font-weight: bold; font-size: 16px; color: #2c3e50; }
+    canvas { display: block; margin-top: 20px; border: 1px solid #000; }
+  </style>
+  <script>
+    function gambarLingkaran() {
+      const r = parseFloat(document.getElementById("jari").value);
+
+      if (isNaN(r) || r <= 0) {
+        alert("Masukkan angka yang valid untuk jari-jari.");
+        return;
+      }
+
+      const canvas = document.getElementById("myCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Titik pusat lingkaran
+      const centerX = 200, centerY = 150;
+
+      // Gambar lingkaran
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, r, 0, 2 * Math.PI);
+      ctx.fillStyle = "#cce5ff";
+      ctx.fill();
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Garis jari-jari (biru)
+      const endX = centerX + r; // ke kanan
+      const endY = centerY;
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = "blue";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Label teks dengan background putih
+      function drawLabel(text, x, y) {
+        ctx.font = "14px Arial";
+        const padding = 3;
+        const w = ctx.measureText(text).width;
+        ctx.fillStyle = "white";
+        ctx.fillRect(x - padding, y - 14, w + padding * 2, 16);
+        ctx.fillStyle = "black";
+        ctx.fillText(text, x, y - 2);
+      }
+
+      drawLabel("O (pusat)", centerX - 25, centerY + 5);
+      drawLabel("r (jari-jari)", centerX + r / 2 - 15, centerY - 10);
+
+      // Hitung luas & keliling
+      const luas = Math.PI * r * r;
+      const keliling = 2 * Math.PI * r;
+
+      document.getElementById("output").innerHTML =
+        `<strong>Luas:</strong> ${luas.toFixed(2)} | <strong>Keliling:</strong> ${keliling.toFixed(2)}`;
+    }
+  </script>
+</head>
+<body>
+  <h2>⚪ Gambar Lingkaran Dinamis</h2>
+  <form>
+    <label for="jari">Jari-jari:</label>
+    <input type="number" id="jari" value="80">
+    <input type="button" value="Gambar" onclick="gambarLingkaran()">
+  </form>
+
+  <p id="output"></p>
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+</body>
+</html>

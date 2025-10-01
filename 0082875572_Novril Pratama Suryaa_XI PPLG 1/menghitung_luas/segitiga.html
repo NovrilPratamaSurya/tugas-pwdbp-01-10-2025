@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gambar Dinamis Segitiga</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; color: #2c3e50; }
+    form {
+      margin-bottom: 15px; padding: 15px; border: 1px solid #ccc;
+      border-radius: 8px; max-width: 300px; background: #f9f9f9;
+    }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input[type="number"], input[type="button"] {
+      width: 100%; padding: 8px; margin-bottom: 10px;
+      border-radius: 5px; border: 1px solid #aaa;
+    }
+    input[type="button"] {
+      background: #3498db; color: white; font-weight: bold; cursor: pointer;
+    }
+    input[type="button"]:hover { background: #2980b9; }
+    #output { margin-top: 15px; font-weight: bold; font-size: 16px; color: #2c3e50; }
+    canvas { display: block; margin-top: 20px; border: 1px solid #000; }
+  </style>
+  <script>
+    function gambarSegitiga() {
+      const a = parseFloat(document.getElementById("alas").value);
+      const t = parseFloat(document.getElementById("tinggi").value);
+
+      if (isNaN(a) || isNaN(t) || a <= 0 || t <= 0) {
+        alert("Masukkan angka yang valid untuk alas dan tinggi.");
+        return;
+      }
+
+      const canvas = document.getElementById("myCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Posisi titik segitiga
+      const startX = 50, startY = 220; // alas bawah
+      const A = { x: startX, y: startY };
+      const B = { x: startX + a, y: startY };
+      const C = { x: startX + a / 2, y: startY - t };
+
+      // Gambar segitiga
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.fillStyle = "#d6f5d6";
+      ctx.fill();
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Garis tinggi (putus-putus dari C ke alas tengah)
+      ctx.beginPath();
+      ctx.setLineDash([5, 3]);
+      ctx.moveTo(C.x, C.y);
+      ctx.lineTo(C.x, A.y);
+      ctx.strokeStyle = "red";
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Fungsi untuk label
+      function drawLabel(text, x, y) {
+        ctx.font = "14px Arial";
+        const pad = 3;
+        const w = ctx.measureText(text).width;
+        ctx.fillStyle = "white";
+        ctx.fillRect(x - pad, y - 14, w + pad * 2, 16);
+        ctx.fillStyle = "black";
+        ctx.fillText(text, x, y - 2);
+      }
+
+      // Label titik
+      drawLabel("A", A.x - 15, A.y + 10);
+      drawLabel("B", B.x + 5, B.y + 10);
+      drawLabel("C", C.x - 5, C.y - 5);
+
+      // Label alas
+      drawLabel("a (alas)", (A.x + B.x) / 2 - 25, A.y + 20);
+
+      // Label tinggi
+      drawLabel("t (tinggi)", C.x + 10, (C.y + A.y) / 2);
+
+      // Hitung luas & keliling
+      const luas = 0.5 * a * t;
+      const sisiMiring = Math.sqrt((a / 2) ** 2 + t ** 2);
+      const keliling = a + 2 * sisiMiring;
+
+      document.getElementById("output").innerHTML =
+        `<strong>Luas:</strong> ${luas.toFixed(2)} | <strong>Keliling:</strong> ${keliling.toFixed(2)}`;
+    }
+  </script>
+</head>
+<body>
+  <h2>🔺 Gambar Segitiga Dinamis</h2>
+  <form>
+    <label for="alas">Alas:</label>
+    <input type="number" id="alas" value="200">
+
+    <label for="tinggi">Tinggi:</label>
+    <input type="number" id="tinggi" value="120">
+
+    <input type="button" value="Gambar" onclick="gambarSegitiga()">
+  </form>
+
+  <p id="output"></p>
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+</body>
+</html>

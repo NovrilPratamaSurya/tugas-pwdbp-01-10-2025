@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gambar Dinamis Persegi Panjang</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; color: #2c3e50; }
+    form {
+      margin-bottom: 15px; padding: 15px; border: 1px solid #ccc;
+      border-radius: 8px; max-width: 300px; background: #f9f9f9;
+    }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input[type="number"], input[type="button"] {
+      width: 100%; padding: 8px; margin-bottom: 10px;
+      border-radius: 5px; border: 1px solid #aaa;
+    }
+    input[type="button"] {
+      background: #3498db; color: white; font-weight: bold; cursor: pointer;
+    }
+    input[type="button"]:hover { background: #2980b9; }
+    #output { margin-top: 15px; font-weight: bold; font-size: 16px; color: #2c3e50; }
+    canvas { display: block; margin-top: 20px; border: 1px solid #000; }
+  </style>
+  <script>
+    function gambarPersegiPanjang() {
+      const p = parseFloat(document.getElementById("panjang").value);
+      const l = parseFloat(document.getElementById("lebar").value);
+
+      if (isNaN(p) || isNaN(l) || p <= 0 || l <= 0) {
+        alert("Masukkan angka yang valid untuk panjang dan lebar.");
+        return;
+      }
+
+      const canvas = document.getElementById("myCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Posisi awal persegi panjang di canvas
+      const startX = 50, startY = 50;
+
+      // Gambar persegi panjang
+      ctx.beginPath();
+      ctx.rect(startX, startY, p, l);
+      ctx.fillStyle = "#ffe6cc";
+      ctx.fill();
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Fungsi menggambar label dengan background putih
+      function drawLabel(text, x, y) {
+        ctx.font = "14px Arial";
+        const padding = 3;
+        const w = ctx.measureText(text).width;
+        ctx.fillStyle = "white";
+        ctx.fillRect(x - padding, y - 14, w + padding * 2, 16);
+        ctx.fillStyle = "black";
+        ctx.fillText(text, x, y - 2);
+      }
+
+      // Label titik sudut
+      drawLabel("A", startX - 15, startY + 5);
+      drawLabel("B", startX + p + 5, startY + 5);
+      drawLabel("C", startX + p + 5, startY + l + 15);
+      drawLabel("D", startX - 15, startY + l + 15);
+
+      // Label panjang (sisi bawah)
+      drawLabel("p (panjang)", startX + p / 2 - 30, startY + l + 20);
+
+      // Label lebar (sisi kiri)
+      drawLabel("l (lebar)", startX - 40, startY + l / 2);
+
+      // Hitung luas & keliling
+      const luas = p * l;
+      const keliling = 2 * (p + l);
+
+      document.getElementById("output").innerHTML =
+        `<strong>Luas:</strong> ${luas.toFixed(2)} | <strong>Keliling:</strong> ${keliling.toFixed(2)}`;
+    }
+  </script>
+</head>
+<body>
+  <h2>⬛ Gambar Persegi Panjang Dinamis</h2>
+  <form>
+    <label for="panjang">Panjang:</label>
+    <input type="number" id="panjang" value="200">
+
+    <label for="lebar">Lebar:</label>
+    <input type="number" id="lebar" value="100">
+
+    <input type="button" value="Gambar" onclick="gambarPersegiPanjang()">
+  </form>
+
+  <p id="output"></p>
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+</body>
+</html>

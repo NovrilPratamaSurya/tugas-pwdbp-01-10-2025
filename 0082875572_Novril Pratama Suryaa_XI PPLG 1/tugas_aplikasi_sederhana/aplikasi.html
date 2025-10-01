@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas JavaScript</title>
+  <style>
+    /* Style dasar */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #444;
+    }
+
+    /* Card Box */
+    .box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px;
+      width: 350px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Input */
+    input {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      width: 90%;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 6px rgba(102,126,234,0.5);
+    }
+
+    /* Button */
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px 3px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #764ba2;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Hasil teks */
+    #hasilTebak, #hasilKalkulator, #hasilBiodata {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f5f5f5;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+    }
+
+    /* Hasil Biodata */
+    #hasilBiodata {
+      text-align: left;
+      background: #e3e8ff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tugas JavaScript Interaktif</h1>
+
+  <!-- 1. Game Tebak Angka -->
+  <div class="box">
+    <h2>🎮 Game Tebak Angka</h2>
+    <p>Komputer sudah memilih angka 1 - 10. Coba tebak!</p>
+    <input type="number" id="tebakan" placeholder="Masukkan angka 1-10">
+    <div>
+      <button onclick="tebak()">Tebak</button>
+      <button onclick="ulang()">Main Lagi</button>
+    </div>
+    <p id="hasilTebak"></p>
+  </div>
+
+  <!-- 2. Kalkulator Sederhana -->
+  <div class="box">
+    <h2>🧮 Kalkulator Sederhana</h2>
+    <input type="number" id="angka1" placeholder="Angka pertama"><br>
+    <input type="number" id="angka2" placeholder="Angka kedua"><br>
+    <div>
+      <button onclick="hitung('+')">+</button>
+      <button onclick="hitung('-')">-</button>
+      <button onclick="hitung('*')">×</button>
+      <button onclick="hitung('/')">÷</button>
+    </div>
+    <p id="hasilKalkulator"></p>
+  </div>
+
+  <!-- 3. Form Biodata -->
+  <div class="box">
+    <h2>📝 Form Biodata</h2>
+    <form onsubmit="tampilkanBiodata(event)">
+      <input type="text" id="nama" placeholder="Masukkan nama" required><br>
+      <input type="text" id="kelas" placeholder="Masukkan kelas" required><br>
+      <input type="text" id="jurusan" placeholder="Masukkan jurusan" required><br>
+      <button type="submit">Simpan</button>
+    </form>
+    <div id="hasilBiodata"></div>
+  </div>
+
+  <script>
+    // 1. Game Tebak Angka
+    let angkaAcak = Math.floor(Math.random() * 10) + 1;
+    function tebak() {
+      const tebakan = parseInt(document.getElementById("tebakan").value);
+      const hasil = document.getElementById("hasilTebak");
+      if (isNaN(tebakan)) {
+        hasil.textContent = "⚠️ Masukkan angka dulu!";
+        return;
+      }
+      if (tebakan === angkaAcak) {
+        hasil.textContent = "🎉 Benar! Angkanya adalah " + angkaAcak;
+      } else if (tebakan > angkaAcak) {
+        hasil.textContent = "⬆️ Terlalu besar! Coba lagi.";
+      } else {
+        hasil.textContent = "⬇️ Terlalu kecil! Coba lagi.";
+      }
+    }
+    function ulang() {
+      angkaAcak = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("hasilTebak").textContent = "🔄 Game direset! Coba tebak lagi.";
+      document.getElementById("tebakan").value = "";
+    }
+
+    // 2. Kalkulator Sederhana
+    function hitung(op) {
+      const a = parseFloat(document.getElementById("angka1").value);
+      const b = parseFloat(document.getElementById("angka2").value);
+      let hasil = 0;
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById("hasilKalkulator").textContent = "⚠️ Masukkan kedua angka!";
+        return;
+      }
+      if (op === '+') hasil = a + b;
+      if (op === '-') hasil = a - b;
+      if (op === '*') hasil = a * b;
+      if (op === '/') hasil = b !== 0 ? a / b : "Tidak bisa dibagi 0!";
+      document.getElementById("hasilKalkulator").textContent = "Hasil: " + hasil;
+    }
+
+    // 3. Form Biodata
+    function tampilkanBiodata(e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const kelas = document.getElementById("kelas").value;
+      const jurusan = document.getElementById("jurusan").value;
+      document.getElementById("hasilBiodata").innerHTML = `
+        <h3>📋 Hasil Biodata:</h3>
+        <p><strong>Nama:</strong> ${nama}</p>
+        <p><strong>Kelas:</strong> ${kelas}</p>
+        <p><strong>Jurusan:</strong> ${jurusan}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>

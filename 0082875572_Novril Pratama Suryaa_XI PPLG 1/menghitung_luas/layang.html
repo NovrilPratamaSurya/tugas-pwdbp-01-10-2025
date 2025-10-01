@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gambar Dinamis Layang-Layang</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; color: #2c3e50; }
+    form {
+      margin-bottom: 15px; padding: 15px; border: 1px solid #ccc;
+      border-radius: 8px; max-width: 320px; background: #f9f9f9;
+    }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input[type="number"], input[type="button"] {
+      width: 100%; padding: 8px; margin-bottom: 10px;
+      border-radius: 5px; border: 1px solid #aaa;
+    }
+    input[type="button"] {
+      background: #3498db; color: white; font-weight: bold; cursor: pointer;
+    }
+    input[type="button"]:hover { background: #2980b9; }
+    #output { margin-top: 15px; font-weight: bold; font-size: 16px; color: #2c3e50; }
+    canvas { display: block; margin-top: 20px; border: 1px solid #000; }
+  </style>
+  <script>
+    function gambarLayang() {
+      const d1 = parseFloat(document.getElementById("d1").value);
+      const d2 = parseFloat(document.getElementById("d2").value);
+
+      if (isNaN(d1) || isNaN(d2) || d1 <= 0 || d2 <= 0) {
+        alert("Masukkan angka yang valid untuk diagonal 1 dan diagonal 2.");
+        return;
+      }
+
+      const canvas = document.getElementById("myCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Titik pusat
+      const centerX = 200, centerY = 150;
+      const A = { x: centerX, y: centerY - d1 / 2 };
+      const C = { x: centerX, y: centerY + d1 / 2 };
+      const B = { x: centerX + d2 / 2, y: centerY };
+      const D = { x: centerX - d2 / 2, y: centerY };
+
+      // Fungsi label dengan background putih
+      function drawLabel(text, x, y) {
+        ctx.font = "14px Arial";
+        const padding = 3;
+        const w = ctx.measureText(text).width;
+        ctx.fillStyle = "white";
+        ctx.fillRect(x - padding, y - 14, w + padding * 2, 16);
+        ctx.fillStyle = "black";
+        ctx.fillText(text, x, y - 2);
+      }
+
+      // Gambar layang-layang
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.lineTo(D.x, D.y);
+      ctx.closePath();
+      ctx.fillStyle = "#cce5ff";
+      ctx.fill();
+      ctx.stroke();
+
+      // Gambar diagonal
+      ctx.setLineDash([6, 3]);
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.strokeStyle = "orange"; // d1
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(B.x, B.y);
+      ctx.lineTo(D.x, D.y);
+      ctx.strokeStyle = "red"; // d2
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Label titik
+      drawLabel("A", A.x - 10, A.y - 5);
+      drawLabel("B", B.x + 5, B.y - 5);
+      drawLabel("C", C.x - 10, C.y + 15);
+      drawLabel("D", D.x - 25, D.y - 5);
+
+      // Label diagonal
+      drawLabel("d1", centerX + 10, centerY - d1 / 4);
+      drawLabel("d2", centerX - d2 / 4, centerY - 10);
+
+      // Hitung panjang sisi
+      function jarak(p1, p2) {
+        return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+      }
+      const sisiAB = jarak(A, B);
+      const sisiBC = jarak(B, C);
+      const sisiCD = jarak(C, D);
+      const sisiDA = jarak(D, A);
+
+      // Rumus luas dan keliling
+      const luas = (d1 * d2) / 2;
+      const keliling = sisiAB + sisiBC + sisiCD + sisiDA;
+
+      document.getElementById("output").innerHTML =
+        `<strong>Luas:</strong> ${luas.toFixed(2)} | <strong>Keliling:</strong> ${keliling.toFixed(2)}`;
+    }
+  </script>
+</head>
+<body>
+  <h2>🪁 Gambar Layang-Layang Dinamis</h2>
+  <form>
+    <label for="d1">Diagonal 1:</label>
+    <input type="number" id="d1" value="120">
+    
+    <label for="d2">Diagonal 2:</label>
+    <input type="number" id="d2" value="80">
+    
+    <input type="button" value="Gambar" onclick="gambarLayang()">
+  </form>
+
+  <p id="output"></p>
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+</body>
+</html>
